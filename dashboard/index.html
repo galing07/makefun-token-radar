@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">◎</div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Pre-token protocols ranked by implied value — what to farm next, and exactly how.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="panel model">
+  <h2>How the value is derived</h2>
+  <p class="formula">Implied value = TVL × category multiple × 0.7 launch discount × growth × maturity × chain breadth</p>
+  <p class="note">Category multiples are the median market-cap/TVL of live-token protocols in the same category inside this snapshot, so the model prices a future token from the market's own comps. Growth uses the 7-day TVL change (clamped), maturity rises with protocol age, and breadth rewards protocols live on more chains. A protocol here records no token in the snapshot; that is a record, not a promise of a launch.</p>
+  <div class="mults" id="mults"></div>
+</section>
+
+<section class="panel">
+  <h2>Top of the board</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="panel">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or slug">
+    <select id="cat"></select>
+    <select id="chain"></select>
+    <select id="tier">
+      <option value="all">All tiers</option>
+      <option value="watchlist">Watchlist</option>
+      <option value="early">Early radar</option>
+    </select>
+    <select id="sort">
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="layout">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th><th>Tier</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <aside class="detail" id="detail"></aside>
+  </div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+  <p>Implied values are this radar's model output, not a market price and not financial advice. Farming carries smart-contract and market risk; use a fresh wallet and only funds you can afford to lose.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
